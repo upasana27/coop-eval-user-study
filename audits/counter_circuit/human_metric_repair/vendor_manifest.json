@@ -1,0 +1,26 @@
+{
+  "repository": "sjtu-marl/ZSC-Eval",
+  "commit": "f940869afc42b688332a385892d8dbb57a190f95",
+  "files": [
+    {
+      "path": "zsceval/envs/overcooked/overcooked_ai_py/mdp/overcooked_mdp.py",
+      "sha": "4e3e6c16c0ce718bbfb5043651a0b4ca93d73e83"
+    },
+    {
+      "path": "zsceval/envs/overcooked/overcooked_ai_py/mdp/actions.py",
+      "sha": "37882d2f838e4005ffb8451537cf4b2d4f3e8779"
+    },
+    {
+      "path": "zsceval/envs/overcooked/overcooked_ai_py/utils.py",
+      "sha": "f1187a406b9fbb7c6789c77ebcee2506c8910f6d"
+    },
+    {
+      "path": "zsceval/envs/overcooked/overcooked_ai_py/data/layouts/__init__.py",
+      "sha": "0ae3b19b80bfe3702e36ad2c8528a1e7cf000527"
+    },
+    {
+      "path": "LICENSE",
+      "sha": "20d9db24b2388c87a750c5a557cf9b31f445ff02"
+    }
+  ]
+}

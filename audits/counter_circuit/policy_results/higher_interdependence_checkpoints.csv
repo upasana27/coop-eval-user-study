@@ -1,0 +1,17 @@
+algorithm,configuration,checkpoint_seed,episodes,task_reward,before_ci,after_ci,before_nci,after_nci,passing_policy_ci,ci_change,nci_change,previous_group,corrected_group
+SP,SP,5,20,194.0,28.4,29.1,1.55,10.55,29.1,0.7,9.0,higher,higher
+FCP,FCP-12,5,20,160.0,14.0,14.3,2.95,2.9,24.0,0.3,-0.05,higher,higher
+FCP,FCP-24,4,20,129.0,9.5,11.5,4.1,2.4,19.35,2.0,-1.7,middle,higher
+FCP,FCP-24,5,20,119.0,10.15,12.05,3.3,2.35,17.85,1.9,-0.95,middle,higher
+FCP,FCP-36,2,20,152.0,11.4,12.35,2.55,1.9,22.8,0.95,-0.65,higher,higher
+FCP,FCP-36,5,20,150.0,10.45,11.9,3.0,2.15,22.5,1.45,-0.85,higher,higher
+HSP,HSP-12,1,20,134.0,15.15,16.95,3.2,4.35,20.1,1.8,1.15,higher,higher
+HSP,HSP-12,2,20,138.0,14.5,16.25,3.45,3.1,20.7,1.75,-0.35,higher,higher
+HSP,HSP-24,3,20,151.0,16.6,18.3,3.05,3.4,22.65,1.7,0.35,higher,higher
+HSP,HSP-36,4,20,117.0,13.2,14.7,3.6,4.3,17.55,1.5,0.7,higher,higher
+HSP,HSP-36,5,20,125.0,13.0,14.55,3.4,3.45,18.75,1.55,0.05,higher,higher
+COLE,COLE-50,1,20,240.0,31.95,31.95,4.8,12.75,36.0,0.0,7.95,higher,higher
+COLE,COLE-50,2,20,220.0,23.65,33.9,12.25,12.9,33.0,10.25,0.65,higher,higher
+COLE,COLE-75,1,20,200.0,22.0,31.0,11.95,12.95,30.0,9.0,1.0,middle,higher
+COLE,COLE-75,3,20,280.0,37.0,37.0,3.8,10.8,42.0,0.0,7.0,higher,higher
+COLE,COLE-75,5,20,280.0,37.0,37.0,3.85,10.85,42.0,0.0,7.0,higher,higher

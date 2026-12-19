@@ -1,0 +1,33 @@
+{
+  "rescored_policy_episodes": 2050,
+  "sampled_selfplay_episodes": 1000,
+  "greedy_selfplay_episodes": 50,
+  "sampled_crossplay_episodes": 1000,
+  "checkpoints": 50,
+  "configuration_cells": 100,
+  "checkpoint_pairs": 500,
+  "passing_reference_runs": 10,
+  "native_state_and_reward_checks": "pass_all",
+  "failed_interaction_to_noop_invariance": "pass_all",
+  "exhaustive_predicate_pair_check": "pass_all",
+  "formal_semantic_tests": "12_passed",
+  "expanded_100_plan": {
+    "selfplay_episodes": 5000,
+    "crossplay_episodes": 10000,
+    "unique_planned_episode_ids": true
+  },
+  "expanded_200_plan": {
+    "selfplay_episodes": 10000,
+    "crossplay_episodes": 20000,
+    "unique_planned_episode_ids": true
+  },
+  "new_policy_rollouts_this_run": 0,
+  "expanded_policy_inference_tested": false,
+  "torch_present": false,
+  "weights_present": false,
+  "github_changes": false,
+  "grouping": "top/bottom ceil(n/3); boundary ties retained unless spanning both cutoffs, in which case shared ties are middle",
+  "paper_source": "https://arxiv.org/html/2502.06976v3",
+  "paper_table": "Table 2, Counter Circuit / Non-RC self-play",
+  "paper_comparison_limitation": "Original checkpoint/configuration selection is not established; same layout alone is not exact replication."
+}

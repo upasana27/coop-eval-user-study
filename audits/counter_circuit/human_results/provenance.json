@@ -1,0 +1,15 @@
+{
+  "reference": "https://arxiv.org/html/2502.06976v3#S6.T4",
+  "source_commit": "b7bf48b9d8ccb6cb47e43a370c56e13513a97257",
+  "input_files_verified": 195,
+  "unique_episodes": 190,
+  "original_successes": 172,
+  "original_failures_retained": 18,
+  "nonempty_questionnaire_files": 14,
+  "linked_game_entries": 175,
+  "PBT_to_HSP": "Owner-confirmed UI label mapping",
+  "selection": "All unique root trajectories, grouped by actual mdp_params layout and unambiguous questionnaire method; original detector failures retained as failures.",
+  "best_selection": "All maximum-native-task-reward episodes within each original-successful layout/method group; this selector is declared, not known to reproduce the paper selector.",
+  "no_tuning_or_row_selection_to_fit_published_values": true,
+  "runtime_seconds": 20.222972794003
+}

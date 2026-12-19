@@ -1,0 +1,1057 @@
+{
+  "repository": "Leoxxxxh/ZSC-Eval-policy_pool",
+  "revision": "a39b45a326c6fb9c4aee79550903a7de702c6974",
+  "engine_revision": "f940869afc42b688332a385892d8dbb57a190f95",
+  "checkpoints": [
+    {
+      "configuration": "SP",
+      "seed": 1,
+      "path": "inputs/random3/fcp/s1/sp/sp1_final_actor.pt",
+      "sha256": "9ed34c2cf892e71dd178fe7b21d15846a95d74b51825eb88a47cca310793211e",
+      "config": "inputs/random3/policy_config/mlp_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": false,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "SP",
+      "seed": 2,
+      "path": "inputs/random3/fcp/s1/sp/sp2_final_actor.pt",
+      "sha256": "7058539e42fdd0b5e47a6d400282484935c7cb078552482cf7a6b9008d28d719",
+      "config": "inputs/random3/policy_config/mlp_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": false,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "SP",
+      "seed": 3,
+      "path": "inputs/random3/fcp/s1/sp/sp3_final_actor.pt",
+      "sha256": "7534a20735bb025e88fd31014e5829558c684518f1dcf62e2c74f5462917a7de",
+      "config": "inputs/random3/policy_config/mlp_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": false,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "SP",
+      "seed": 4,
+      "path": "inputs/random3/fcp/s1/sp/sp4_final_actor.pt",
+      "sha256": "158a6d4176e0589e5613973dea64c4d086478f74bbe71c9861e9f8e857c2f484",
+      "config": "inputs/random3/policy_config/mlp_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": false,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "SP",
+      "seed": 5,
+      "path": "inputs/random3/fcp/s1/sp/sp5_final_actor.pt",
+      "sha256": "968658600a6390348debbb2014cd50b5c3f92dc5aa1989a9e447aee9e96a8517",
+      "config": "inputs/random3/policy_config/mlp_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": false,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-12",
+      "seed": 1,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s12/1.pt",
+      "sha256": "8a150cf494b45ab8b90602e99f9afc6661e335be99137b8e23c5b66aba60dcec",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-12",
+      "seed": 2,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s12/2.pt",
+      "sha256": "18f52344743ce59eee68da5ae7ed72c94b16c01eddf81d75d282d7bf42ca9a69",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-12",
+      "seed": 3,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s12/3.pt",
+      "sha256": "381b5025922b40fe1f4f80cce8cc21a59050cb26dfaf6c505810773f06f11941",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-12",
+      "seed": 4,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s12/4.pt",
+      "sha256": "7a459245a3f1e9d6ddd420ceab663201df417b34aaedca7eefded167809a6cc5",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-12",
+      "seed": 5,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s12/5.pt",
+      "sha256": "9fd4a7cdabcdb845f3e38a90cce2c66e64d526544180ea3bbe6fb23034e8d897",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-24",
+      "seed": 1,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s24/1.pt",
+      "sha256": "4e458939589dca86d298931512306f538f94576f8a8d37e3722549c1574a20d0",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-24",
+      "seed": 2,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s24/2.pt",
+      "sha256": "1335c3c0d4058382e2a094d51fcd3c4bc4e37f1ee702c46082f5970ad6f09d91",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-24",
+      "seed": 3,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s24/3.pt",
+      "sha256": "4ca896e390d1b4f55e0518f1f23b3661eb6f4fc89925a1c8cc217eb0c59250ed",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-24",
+      "seed": 4,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s24/4.pt",
+      "sha256": "de5a4f4637f333238698cd121ceeba915f3b36dda609281d3924069b6934b147",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-24",
+      "seed": 5,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s24/5.pt",
+      "sha256": "3365e729bfcc18f5e358c471ec17410234fe868bd9ec9093c1e97f24a8833f5b",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-36",
+      "seed": 1,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s36/1.pt",
+      "sha256": "357ffc13195de42539a2c26cbea9e4b625986efda9f0975e944391a42e8b842b",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-36",
+      "seed": 2,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s36/2.pt",
+      "sha256": "c4ef0b4a52bcdf1ffb2fb473b93832160181f8269377bfe3aece2cf8d44f5bb9",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-36",
+      "seed": 3,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s36/3.pt",
+      "sha256": "91483152114aa32288807d721b86adc48893e5ead7f4a749f1ae29c0272866c2",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-36",
+      "seed": 4,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s36/4.pt",
+      "sha256": "5fd997d2f66fc49aaa8955075445a5a4db98b2c742de3145a966a0cdf42e2492",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "FCP-36",
+      "seed": 5,
+      "path": "inputs/random3/fcp/s2/fcp-S2-s36/5.pt",
+      "sha256": "c1c4d4f7e6dfd5ae0cf4dac59ed55a46ef385895ab63e5d75126ff2255442d86",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-12",
+      "seed": 1,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s12/1.pt",
+      "sha256": "95b1409222606187c4606602b18e6ce930b8d0ae55f4188874f42ab85654d865",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-12",
+      "seed": 2,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s12/2.pt",
+      "sha256": "81ab2a666ba9888f9896d3cd014634949135691a59e29788ad08023c7b985731",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-12",
+      "seed": 3,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s12/3.pt",
+      "sha256": "5b6addcdc253d7a7f3be581a5b3f13d786c221ba44db69977d47a62f699634eb",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-12",
+      "seed": 4,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s12/4.pt",
+      "sha256": "daac7288c0bf603769fde19f636d228600e0994c304f3cd005ad88c296b9ea60",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-12",
+      "seed": 5,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s12/5.pt",
+      "sha256": "ff131dbe07d044235d04ba9b8d81d8e6ba6d98b15f68993d1dfd3d04f4966327",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-24",
+      "seed": 1,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s24/1.pt",
+      "sha256": "cb3443c30f0b3ef7632e08bfd55fce5d931ae170e5520e6b67b59d1a057a22d8",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-24",
+      "seed": 2,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s24/2.pt",
+      "sha256": "25aaf89d439b8dddcc9410a22a0ae7f01f140183dd671101cf65e30f2f31880d",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-24",
+      "seed": 3,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s24/3.pt",
+      "sha256": "0f13132b029f8bf2bc1da6c4ddd76d661182ed6e26a12c9ce1e29e9f1de8f02c",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-24",
+      "seed": 4,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s24/4.pt",
+      "sha256": "6e437037bbcd48b623eff87482ecdc14744f70454ad99d5203d9eaccc40c3097",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-24",
+      "seed": 5,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s24/5.pt",
+      "sha256": "5d66b480b18e66639f699ab2f7da93d7e5b0dc605bee61c21402602b8b1f0bcc",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-36",
+      "seed": 1,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s36/1.pt",
+      "sha256": "b2211261c863a24c790405fdbf1b2acc241837a3f7d4da53e9ba360b3a7de734",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-36",
+      "seed": 2,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s36/2.pt",
+      "sha256": "bc6fd4a229ce7c67da90d65203613c3d26be6e66f18447f2b854bd5b251f87cc",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-36",
+      "seed": 3,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s36/3.pt",
+      "sha256": "12bf512e90e1426d736293a53a0e9b1baac6c9b91e2c7b69db5d1224ac341427",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-36",
+      "seed": 4,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s36/4.pt",
+      "sha256": "73b0be7e6e7f818d97a8292e0b9d040e6e6bbcaeda4dd8e6954f7cee8797ea15",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "HSP-36",
+      "seed": 5,
+      "path": "inputs/random3/hsp/s2/hsp-S2-s36/5.pt",
+      "sha256": "b4a5cf48a09e54769f38273cd34632700c07c24b35aa1c3a9b6b6f6b16fd7c39",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-25",
+      "seed": 1,
+      "path": "inputs/random3/cole/s2/cole-S2-s25/1.pt",
+      "sha256": "c93832c5ff4344b725fdfb42eb52a9f16dc7275cdebbb902da7d283a78f99993",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-25",
+      "seed": 2,
+      "path": "inputs/random3/cole/s2/cole-S2-s25/2.pt",
+      "sha256": "a0c776888c0056358f7750287a097dfc8f4b84e01a681951f80298b31f4d85af",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-25",
+      "seed": 3,
+      "path": "inputs/random3/cole/s2/cole-S2-s25/3.pt",
+      "sha256": "8f976c6dd91ee911c49108d95c42643654e608d18bf6fe0f9448479cb1fce9b0",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-25",
+      "seed": 4,
+      "path": "inputs/random3/cole/s2/cole-S2-s25/4.pt",
+      "sha256": "673597572d57086389b3f94008ef8a2b7194de205912add75fbd35bc6707bbb4",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-25",
+      "seed": 5,
+      "path": "inputs/random3/cole/s2/cole-S2-s25/5.pt",
+      "sha256": "d4a42aebe43e51e2be6c1c9640d3be7e18038ff1ac512d396b59b2bb4ccbcb31",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-50",
+      "seed": 1,
+      "path": "inputs/random3/cole/s2/cole-S2-s50/1.pt",
+      "sha256": "31198cfa7ed7cd7b63f2ec593dd55c8c1097f0de4e5aaf990762e796ccbec92e",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-50",
+      "seed": 2,
+      "path": "inputs/random3/cole/s2/cole-S2-s50/2.pt",
+      "sha256": "08cd6ca468c827f7345ecf8d05e920b17ecaac093953dfd4b72cbc5507c81127",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-50",
+      "seed": 3,
+      "path": "inputs/random3/cole/s2/cole-S2-s50/3.pt",
+      "sha256": "1e38de9ea05bd3569789d06264ff140be993b04d5466b89e9986f53bc76f7155",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-50",
+      "seed": 4,
+      "path": "inputs/random3/cole/s2/cole-S2-s50/4.pt",
+      "sha256": "d2544e0bdf0f72267c5927049a049f7891812f52f7c1366e9367df8a63af062a",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-50",
+      "seed": 5,
+      "path": "inputs/random3/cole/s2/cole-S2-s50/5.pt",
+      "sha256": "c3658a74e06ec034c5d38665d2fff862ae4940b79f95541ebbf3def9d32052df",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-75",
+      "seed": 1,
+      "path": "inputs/random3/cole/s2/cole-S2-s75/1.pt",
+      "sha256": "067e00156e7320bda1852ca44c5d610e27560edf47b354c69db8ee52e097a102",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-75",
+      "seed": 2,
+      "path": "inputs/random3/cole/s2/cole-S2-s75/2.pt",
+      "sha256": "2b601f2eea96809359a3d16c4902f8ca403155d22a26e00a08ec419fdb400700",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-75",
+      "seed": 3,
+      "path": "inputs/random3/cole/s2/cole-S2-s75/3.pt",
+      "sha256": "70d4ebf192168eaeb9737b7911ed3b02de31a3dd0c408e649214d3b75a19507f",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-75",
+      "seed": 4,
+      "path": "inputs/random3/cole/s2/cole-S2-s75/4.pt",
+      "sha256": "39b4fbd540e9f8675038331e1c09df0acf14508be7b31cc29ca97ef55b68160b",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    },
+    {
+      "configuration": "COLE-75",
+      "seed": 5,
+      "path": "inputs/random3/cole/s2/cole-S2-s75/5.pt",
+      "sha256": "33a96a83e4bdcbbe1d721219f5b6bb242c794d917ffb9a0149b9a3e203fdefa4",
+      "config": "inputs/random3/policy_config/rnn_policy_config.pkl",
+      "observation_shape": [
+        8,
+        5,
+        20
+      ],
+      "recurrent": true,
+      "action_masks": true,
+      "timestep_feature": false,
+      "identity_feature": false,
+      "missing_configuration_fields_filled_from_pinned_defaults": [
+        "layer_after_N",
+        "data_parallel",
+        "algorithm_type"
+      ]
+    }
+  ]
+}
