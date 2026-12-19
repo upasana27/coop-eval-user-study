@@ -1,5 +1,0 @@
-algorithm,episodes,task_reward,before_ci,after_ci,before_nci,after_nci,passing_policy_ci,ci_change,nci_change
-SP,5,184.0,15.2,20.0,5.4,4.6,27.6,4.8,-0.8
-FCP,15,145.333,9.333,9.667,1.267,1.067,21.8,0.333,-0.2
-HSP,15,118.667,12.733,13.667,2.933,3.267,17.8,0.933,0.333
-COLE,15,228.0,19.8,22.667,5.533,6.933,34.2,2.867,1.4
