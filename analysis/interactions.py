@@ -1,8 +1,6 @@
-"""Successful object-precondition dependencies grounded in native microsteps.
+"""Track successful native interactions and persistent object identities.
 
-Retains delivered-object attribution and the published flat-ID loop rules.
-Object identity/state matching and effect ownership are made explicit. This
-is a substantial implementation repair, not only a crash-guard patch.
+The final predicate and loop rules are implemented by metric.FormalMetric.
 """
 import ast
 import copy

@@ -1,12 +1,12 @@
-"""Predicate-set implementation of Definitions 1--5, with explicit mapping.
+"""Constructive and non-constructive interdependence on native trajectories.
 
-The Overcooked mapping and object projection are specified in FORMAL_SPEC.md.
-This module does not replace the earlier experimental implementation silently.
+Uses object-specific effects and preconditions, strictly later timesteps, and
+object identity plus contents/cooking state for loop detection.
 """
 from dataclasses import dataclass
 
 from native import Action
-from causal_metric import CausalMetric
+from interactions import CausalMetric
 
 
 @dataclass(frozen=True)

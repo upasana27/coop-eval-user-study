@@ -406,6 +406,16 @@ Evaluating agents solely through shared task reward can obscure how work is orga
 Our interdependence metric makes a particular form of cooperation observable by identifying when one agent's action enables another's action and contributes to the shared goal. It provides a symbolic, higher-level characterization of the coupling between teammates' actions, allowing us to examine how agents rely on one another beyond their aggregate task performance. Measuring this coupling is useful both when interdependence is beneficial and when it introduces unnecessary coordination costs. By examining interdependence alongside task performance across different task structures and partner behaviors, we can investigate when a division of labor improves team outcomes and when working independently is preferable.
 
 
+## Fixed analysis and saved trajectories
+
+The fixed interdependence implementation is in [analysis](analysis/). Recorded trajectories and checkpoint metadata are in [trajectories](trajectories/). To analyse the saved human–AI, self-play, cross-play, and passing-reference trajectories:
+
+```bash
+python -m pip install -r analysis/requirements.txt
+python analysis/analyse.py trajectories --output analysis_results.jsonl
+```
+
+
 ## Task-reward training on elongated Counter Circuit
 
 The `coop-training` branch includes the longer-layout SP, FCP, HSP-style, and COLE experiment setup. See [the setup and lab-server commands](experiments/counter_circuit/README.md). This is a training setup; no training results on the new layout are reported.

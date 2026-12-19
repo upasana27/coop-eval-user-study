@@ -4,7 +4,8 @@ import hashlib
 import json
 
 from native import Action, OvercookedState, make_mdp
-from causal_metric import CausalMetric, RESOLVE
+from interactions import RESOLVE
+from metric import FormalMetric
 
 
 def scalar(value):
@@ -19,7 +20,7 @@ def normalize_state(data,t):
     return OvercookedState.from_dict(data)
 
 
-def replay(raw,replace_failed=(),include_final=True,metric_class=CausalMetric):
+def replay(raw,replace_failed=(),include_final=True,metric_class=FormalMetric):
     assert len(raw['ep_states'])==len(raw['ep_actions'])==len(raw['ep_rewards'])==1
     mdp=make_mdp(raw['mdp_params'][0])
     recorded=raw['ep_states'][0];actions=raw['ep_actions'][0];rewards=raw['ep_rewards'][0]
