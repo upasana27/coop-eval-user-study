@@ -1,0 +1,17 @@
+{
+  "status": "preparation checks passed",
+  "upstream_commit": "f940869afc42b688332a385892d8dbb57a190f95",
+  "unit_tests_passed": 8,
+  "native_reference_transitions_replayed": 1600,
+  "native_argument_parser_cases": 10,
+  "python_3_9_grammar_files": 16,
+  "reward_guard_nonzero_delivery_tested": true,
+  "same_step_handoff_tested": true,
+  "failed_full_pot_interactions_tested": true,
+  "last_step_third_onion_tested": true,
+  "population_artifacts_fixture_tested": true,
+  "scheduler_dependency_plan_checked": true,
+  "conda_environment_solved": false,
+  "ppo_training_executed": false,
+  "gpu_smoke_suite_executed": false
+}

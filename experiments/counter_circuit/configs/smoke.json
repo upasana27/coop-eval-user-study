@@ -1,0 +1,32 @@
+{
+  "horizon": 400,
+  "sp_seeds": [0],
+  "ego_seeds": [0],
+  "hsp_profiles": 1,
+  "training": {
+    "steps": 6400,
+    "population_steps": 6400,
+    "rollout_envs": 4,
+    "envs_per_worker": 2,
+    "ppo_epochs": 1,
+    "lr": 0.0005,
+    "entropy_start": 0.01,
+    "entropy_end": 0.01,
+    "action_masks": true
+  },
+  "evaluation": {
+    "interval_updates": 1,
+    "online_envs": 2,
+    "pool_episodes": 1,
+    "sampled_episodes": 2,
+    "trace_episodes": 1,
+    "max_checkpoints": 4
+  },
+  "cole": {
+    "population_size": 4,
+    "population_play_ratio": 1,
+    "init_agent_ratio": 2,
+    "generation_interval": 2,
+    "prioritized_alpha": 1.5
+  }
+}

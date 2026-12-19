@@ -1,0 +1,11 @@
+name: coop-cc
+channels:
+  - pytorch
+  - nvidia
+  - defaults
+dependencies:
+  - python=3.9
+  - pytorch=2.1.2
+  - pytorch-cuda=11.8
+  - numpy=1.23.5
+  - pip=23.3

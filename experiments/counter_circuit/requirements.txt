@@ -1,0 +1,26 @@
+# Use this in the separate coop-cc environment; do not install coop-eval's
+# legacy root setup.py into this training environment.
+numpy==1.23.5
+scipy==1.10.1
+numba==0.57.1
+gym==0.22.0
+matplotlib==3.7.5
+pygame==2.5.2
+wandb==0.16.6
+tensorboardX==2.6.2.2
+loguru==0.7.2
+einops==0.7.0
+PyYAML==6.0.1
+icecream
+setproctitle
+seaborn
+slackweb
+psutil
+pyastar2d
+absl-py
+tqdm
+ipython
+ipywidgets
+dppy
+openpyxl
+rich
