@@ -1,5 +1,4 @@
 {
-  "audits/counter_circuit/README.md": "f65908c919af9e4da62bb3a1313afb5cce95e1de0aeb07feaa492826dcc28e2f",
   "audits/counter_circuit/assemble_policy_archive.py": "9f4feb8685b6e77a77d4c757da3b026e9fb7b425a138b4807a9e0d5a26c2ae8f",
   "audits/counter_circuit/checkpoints.json": "c246cee1e63d910e0049e14395371d196af7111a5321da6342c3190eeba94fb7",
   "audits/counter_circuit/human_inputs.zip": "a46739dec623f5f30f565cca0c1701a8c26fe9ad6815a88fc8b51eda14606f61",
