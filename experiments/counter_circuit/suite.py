@@ -49,6 +49,7 @@ def main():
     p.add_argument('phase',choices=['all','sp','hsp-pop','pools','ego'])
     p.add_argument('--config',type=Path,default=HERE/'configs/pilot.json')
     p.add_argument('--output',type=Path,default=Path('outputs/counter_circuit'))
+    p.add_argument('--index',type=int,help='Worker index for a single phase; otherwise use SLURM_ARRAY_TASK_ID')
     p.add_argument('--plan',action='store_true')
     args=p.parse_args();cfg=load_config(args.config)
     if args.plan:
@@ -71,7 +72,9 @@ def main():
                 train(algo,seed,args.config,args.output)
         call('analyze','--output',args.output)
     else:
-        index=int(os.environ.get('SLURM_ARRAY_TASK_ID','0'))
+        index=args.index if args.index is not None else int(os.environ.get('SLURM_ARRAY_TASK_ID','0'))
+        if index < 0:
+            raise ValueError('Worker index must be nonnegative')
         if args.phase=='sp':
             train('sp',cfg['sp_seeds'][index],args.config,args.output)
         elif args.phase=='hsp-pop':

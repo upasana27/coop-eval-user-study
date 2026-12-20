@@ -48,6 +48,44 @@ python -m experiments.counter_circuit.suite all \
   --output outputs/counter_circuit
 ```
 
+### Eight GPUs on one machine over SSH
+
+Use the local launcher when you log directly into a server rather than submitting Slurm jobs. It schedules at most one independent seed/profile job per selected GPU, sets `CUDA_VISIBLE_DEVICES` separately for every worker, limits BLAS/OpenMP threads, and saves each worker's combined output to its own log. Upstream training sees its assigned GPU as `cuda:0`.
+
+After environment setup, bootstrap, and preflight, run the short end-to-end suite through the launcher first:
+
+```bash
+python -m experiments.counter_circuit.parallel \
+  --gpus 0 1 2 3 4 5 6 7 \
+  --config experiments/counter_circuit/configs/smoke.json \
+  --output outputs/counter_circuit_smoke_8gpu
+python -m experiments.counter_circuit.smoke_check \
+  --output outputs/counter_circuit_smoke_8gpu
+```
+
+The smoke configuration has two preparation jobs and three final jobs, so it does not fill all eight GPUs. The launcher checks CUDA availability and allocates a test tensor on every requested GPU before scheduling any training.
+
+The `eight_gpu.json` configuration uses eight SP seeds, eight final seeds for each of FCP/HSP-style/COLE, and twelve HSP preference profiles. SP and each final learner request 20 million environment steps; each preference profile requests 10 million. Total requested training is **760 million environment steps**, plus evaluations. Eight SP seeds supply 24 frozen FCP partners.
+
+Inspect the plan, then run:
+
+```bash
+python -m experiments.counter_circuit.parallel \
+  --gpus 0 1 2 3 4 5 6 7 \
+  --config experiments/counter_circuit/configs/eight_gpu.json \
+  --output outputs/counter_circuit_8gpu --dry-run
+python -m experiments.counter_circuit.parallel \
+  --gpus 0 1 2 3 4 5 6 7 \
+  --config experiments/counter_circuit/configs/eight_gpu.json \
+  --output outputs/counter_circuit_8gpu
+```
+
+The launcher first processes 8 SP runs and 12 HSP population runs. After all of those runs and their checkpoint evaluations succeed, it builds the populations on CPU and processes 24 final FCP/HSP-style/COLE runs. It writes the final summary automatically. Each worker includes CPU checkpoint evaluations, so GPU utilization can temporarily fall during evaluation and population construction.
+
+Logs are under `outputs/counter_circuit_8gpu/parallel_logs/<launch-time>/`, with `preparation/` and `final/` worker logs, a `pools.log`, an event log recording GPU assignments, and a launch status file. Use a `tmux` session to keep the launcher running after SSH disconnects. Ctrl-C or SIGTERM stops managed worker process groups. Any worker failure stops the stage and prevents dependent training. Existing completed compatible runs can be reused, but interrupted training cannot resume optimizer/environment state; inspect it and use a fresh output directory.
+
+GPU slots do not reserve CPU cores or RAM. The eight-GPU configuration keeps 16 rollout environments per job, so eight concurrent jobs have 128 rollout environments plus evaluation work. Each job uses one Torch training thread, and the launcher defaults to one BLAS/OpenMP thread. Tune `rollout_envs` in a copied configuration if CPU or RAM is limiting; preserve divisibility by `envs_per_worker` and by COLE's `population_play_ratio + 1`. To use fewer GPUs, pass a shorter `--gpus` list. This is independent-run parallelism, not distributed optimization of one policy.
+
 For a Slurm cluster, activate `coop-cc` and bootstrap/preflight on a suitable node first. Then inspect the submission commands:
 
 ```bash
@@ -99,7 +137,7 @@ The physical-lineage diagnostics track successful object pickups, placements, po
 - Successful counter handoffs and handoffs whose object lineage reaches a delivered soup.
 - Soups produced by one contributor versus multiple contributors, including cooperation through a common pot or dish rather than a counter handoff.
 
-**These are audit diagnostics, not a replacement implementation of the paper's constructive-interdependence metric.** Lineage establishes successful participation; it does not establish efficiency or exclude unnecessary handoff loops. Saved trajectories support running a corrected original detector later. The existing paper detector is not used to classify these new results while its reported bugs remain unresolved.
+**These are audit diagnostics, not a replacement implementation of the paper's constructive-interdependence metric.** Lineage establishes successful participation; it does not establish efficiency or exclude unnecessary handoff loops. The fixed interdependence analysis is available in the repository's `analysis/` directory. Its layout mapping must be extended and validated for this elongated layout before using it to report CI on these new runs. The saved trajectories retain the information needed for that analysis.
 
 After runs finish:
 
@@ -116,3 +154,5 @@ The previous scripted pilot on this layout obtained CC=150, II=120, CI=40, IC=60
 Preparation checks in this session passed: Python syntax (including Python 3.9 grammar), all ten algorithm/config combinations against native argument parsers, and six native MDP/provenance tests. The latter replay all 1,600 saved reference transitions, verify full state-sequence hashes and rewards, exercise a same-step handoff, a repeated failed full-pot interaction, and a last-step third onion, and test the reward contract at a nonzero delivery. Pool generation and scheduler dependencies have separate fixture checks.
 
 **No PPO/GPU training or conda environment solve was run in the preparation environment.** The server preflight and end-to-end smoke suite are supplied for that validation. Native tests passing do not establish that training converges, that a policy is independent, or that any original paper result has been reproduced.
+
+The local parallel launcher also passes CPU process tests for concurrent GPU-slot isolation, worker indexing, and cancellation after failures. Its eight-seed configuration and stage sizes are checked without importing Torch.
