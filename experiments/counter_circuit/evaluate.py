@@ -51,7 +51,13 @@ def rollout(env,policies,seed,deterministic,record):
         assert all(dones)==(t==env.episode_length-1)
     if record:
         trace.append({'t':env.episode_length,'state':copy.deepcopy(env.base_env.state.to_dict())})
-    return tracker.summary(),{'steps':trace,'transfers':tracker.transfers,'deliveries':tracker.soups}
+    metrics=tracker.summary()
+    summary=env._ci_logger.last_summary
+    assert summary is not None and summary['complete']
+    for name in ('constructive_interdependence','nonconstructive_interdependence',
+                 'looping_interdependence','non_goal_reaching_interdependence'):
+        metrics[name]=summary[name]
+    return metrics,{'steps':trace,'transfers':tracker.transfers,'deliveries':tracker.soups}
 
 
 def main():
@@ -79,7 +85,7 @@ def main():
     env_args.use_phi=False;env_args.use_render=False;env_args.store_traj=False
     env_args.random_index=False;env_args.random_start_prob=0
     env_args.initial_reward_shaping_factor=env_args.reward_shaping_factor=0
-    env=guarded_class(Overcooked)(env_args,run,evaluation=True,stuck_time=0)
+    env=guarded_class(Overcooked,episode_log=(run,manifest['algorithm'],'checkpoint_evaluation'))(env_args,run,evaluation=True,stuck_time=0)
     policy_args=copy.deepcopy(env_args)
     rows=checkpoints(run,cfg['evaluation']['max_checkpoints'])
     if args.final_only:
@@ -96,6 +102,7 @@ def main():
             for mode,count in [('greedy',1),('sampled',cfg['evaluation']['sampled_episodes'])]:
                 for episode in range(count):
                     seed=100000+manifest['seed']*1000+episode
+                    env._ci_logger.context={'checkpoint_step':row['environment_steps'],'mode':mode,'episode':episode,'evaluation_seed':seed}
                     record=episode<cfg['evaluation']['trace_episodes']
                     metrics,trace=rollout(env,policies,seed,mode=='greedy',record)
                     result={'algorithm':manifest['algorithm'],'seed':manifest['seed'],

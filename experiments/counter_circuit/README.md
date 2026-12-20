@@ -137,7 +137,27 @@ The physical-lineage diagnostics track successful object pickups, placements, po
 - Successful counter handoffs and handoffs whose object lineage reaches a delivered soup.
 - Soups produced by one contributor versus multiple contributors, including cooperation through a common pot or dish rather than a counter handoff.
 
-**These are audit diagnostics, not a replacement implementation of the paper's constructive-interdependence metric.** Lineage establishes successful participation; it does not establish efficiency or exclude unnecessary handoff loops. The fixed interdependence analysis is available in the repository's `analysis/` directory. Its layout mapping must be extended and validated for this elongated layout before using it to report CI on these new runs. The saved trajectories retain the information needed for that analysis.
+The lineage statistics remain separate behavioral diagnostics. The fixed paper CI/NCI implementation in `analysis/` is now also observed directly on the actual native MDP, including this elongated layout. Its loop and dependency rules are unchanged. The live logger was checked against offline replay and exhaustive dependency-pair enumeration on all four recorded 400-step long-layout reference trajectories.
+
+### Per-episode task and teaming logs
+
+Every completed training episode logs native team task reward, constructive interdependence (CI), non-constructive interdependence (NCI), looping and non-goal-reaching counts, delivered soups, episode length, worker/environment seed, and a metric source hash. NCI is looping plus non-goal-reaching. CI is observed for logging only and never enters PPO rewards or partner-selection rewards. The declared HSP-population preference rewards remain unchanged; its task-reward log still records native team task reward.
+
+Logs use separate files per environment worker to avoid concurrent writes:
+
+```text
+outputs/YOUR_RUN/sp/seed0/episode_metrics/training/worker_*.jsonl
+outputs/YOUR_RUN/sp/seed0/episode_metrics/evaluation/worker_*.jsonl
+outputs/YOUR_RUN/sp/seed0/episode_metrics/checkpoint_evaluation/worker_*.jsonl
+```
+
+The corresponding paths exist under `hsp-pop`, `fcp`, `hsp`, and `cole`. `training` records rollout episodes, `evaluation` records the native online evaluations, and `checkpoint_evaluation` records the separate saved-actor diagnostics. Team task reward is counted once, even though each agent receives it. Incomplete episodes ended by a normal reset/close are explicitly labelled `complete=false`; initial empty resets create no episode rows.
+
+The separate saved-checkpoint `diagnostics/episodes.jsonl` also includes CI/NCI per evaluated episode. The summary CSV and plots include mean CI and NCI alongside task reward at each evaluated checkpoint. Those plots use the recorded checkpoint environment-step count. Raw training logs retain a per-worker cumulative step count.
+
+Logging observes the native interaction resolver without an extra physical rollout, preserves the native states/rewards and RNG streams, and adds CPU work for symbolic bookkeeping. It does not run the expensive exhaustive reference checker on every training episode. Offline/native regression tests provide that comparison. Re-run the smoke suite after pulling this update; its validation requires actual episode CI logs and checkpoint CI/NCI fields.
+
+If an earlier run is already running, updating files does not retrofit its Python processes. Full optimizer-state resume remains unsupported. Keep the old outputs and use fresh smoke/full output directories when restarting with logging.
 
 After runs finish:
 

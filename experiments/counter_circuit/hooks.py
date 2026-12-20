@@ -23,23 +23,53 @@ def append(path,row):
         f.write(json.dumps(jsonable(row),allow_nan=False)+'\n')
 
 
-def guarded_class(base, allow_hidden=False):
+def guarded_class(base, allow_hidden=False, episode_log=None):
     class RewardCheckedOvercooked(base):
         def __init__(self,*args,**kwargs):
+            self._ci_logger=None
             super().__init__(*args,**kwargs)
             assert self._initial_reward_shaping_factor==self.reward_shaping_factor==0
             assert not self.use_phi
             assert self.use_hsp==allow_hidden
+            if episode_log is not None:
+                from .episode_metrics import EpisodeMetrics
+                self._ci_logger=EpisodeMetrics(self,*episode_log)
 
         def step(self,actions):
-            result=super().step(actions)
+            if self._ci_logger is None:
+                result=super().step(actions)
+            else:
+                with self._ci_logger.observe():
+                    result=super().step(actions)
             _,_,rewards,_,info,_=result
             assert self.reward_shaping_factor==0
             if not allow_hidden:
                 task=sum(info['sparse_r_by_agent'])
                 if not np.allclose(np.asarray(rewards),task,rtol=0,atol=1e-7):
                     raise AssertionError('Learner reward differs from native team task reward')
+            if self._ci_logger is not None:
+                self._ci_logger.record(result)
             return result
+
+        def reset(self,*args,**kwargs):
+            choose=kwargs.get('reset_choose',args[0] if args else True)
+            logger=getattr(self,'_ci_logger',None)
+            if logger is not None and choose:
+                logger.finish(False,'reset')
+            result=super().reset(*args,**kwargs)
+            if logger is not None and choose:
+                logger.reset()
+            return result
+
+        def seed(self,seed):
+            self._ci_environment_seed=int(seed)
+            return super().seed(seed)
+
+        def close(self):
+            logger=getattr(self,'_ci_logger',None)
+            if logger is not None:
+                logger.finish(False,'closed')
+            return getattr(super(),'close',lambda:None)()
     return RewardCheckedOvercooked
 
 
@@ -49,7 +79,7 @@ def install(entry,run,algo):
 
     run=Path(run)
     entry.get_base_run_dir=lambda: str(run/'backend_runs')
-    entry.Overcooked=guarded_class(entry.Overcooked,algo=='hsp-pop')
+    entry.Overcooked=guarded_class(entry.Overcooked,algo=='hsp-pop',episode_log=(run,algo))
     original_parse=entry.parse_args
     def parse_args(*args,**kwargs):
         result=original_parse(*args,**kwargs)

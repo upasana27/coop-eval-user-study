@@ -28,6 +28,8 @@ def main():
                      'sd_task_reward':statistics.stdev(returns) if len(returns)>1 else 0,
                      'mean_counter_handoffs':statistics.mean(r['counter_handoffs'] for r in episodes),
                      'mean_delivered_onion_handoffs':statistics.mean(r['delivered_onion_handoffs'] for r in episodes),
+                     'mean_ci':statistics.mean(r.get('constructive_interdependence',float('nan')) for r in episodes),
+                     'mean_nci':statistics.mean(r.get('nonconstructive_interdependence',float('nan')) for r in episodes),
                      'cross_agent_soup_fraction':cross/soups if soups else None,
                      'behavior_observed':profile})
     path=args.output/'checkpoint_summary.csv'
@@ -47,17 +49,20 @@ def main():
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        fig,(learning,behavior)=plt.subplots(1,2,figsize=(11,4.2))
+        fig,(learning,teaming,behavior)=plt.subplots(1,3,figsize=(15,4.2))
         for (algo,seed),last in final.items():
             if algo=='hsp-pop':
                 continue
             series=[r for r in rows if r['algorithm']==algo and r['seed']==seed and r['mode']=='sampled']
             series.sort(key=lambda r:r['environment_steps'])
             line,=learning.plot([r['environment_steps'] for r in series],[r['mean_task_reward'] for r in series],label='%s s%d' % (algo,seed))
+            teaming.plot([r['environment_steps'] for r in series],[r['mean_ci'] for r in series],color=line.get_color(),label='%s s%d CI' % (algo,seed))
+            teaming.plot([r['environment_steps'] for r in series],[r['mean_nci'] for r in series],color=line.get_color(),linestyle='--',alpha=.65)
             valid=[r for r in series if r['cross_agent_soup_fraction'] is not None]
             behavior.scatter([r['cross_agent_soup_fraction'] for r in valid],[r['mean_task_reward'] for r in valid],s=18,color=line.get_color())
         learning.set(xlabel='Environment steps',ylabel='Mean task reward',title='Learned-agent self-play')
         learning.legend(fontsize=7)
+        teaming.set(xlabel='Environment steps',ylabel='Mean interdependence count',title='Fixed CI (solid) and NCI (dashed)')
         behavior.set(xlabel='Fraction of soups with multiple contributors',ylabel='Mean task reward',title='Physical diagnostic, not the original CI metric')
         fig.tight_layout();fig.savefig(args.output/'training_diagnostics.png',dpi=180)
     except ImportError:

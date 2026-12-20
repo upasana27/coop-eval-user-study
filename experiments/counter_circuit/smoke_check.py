@@ -15,6 +15,13 @@ def main():
         run=args.output/algo/'seed0'
         assert json.loads((run/'status.json').read_text())['status']=='completed',run
         assert json.loads((run/'diagnostics/status.json').read_text())['status']=='completed',run
+        episode_rows=[json.loads(line) for path in (run/'episode_metrics/training').glob('*.jsonl') for line in path.read_text().splitlines()]
+        assert episode_rows and any(r['complete'] for r in episode_rows),'No complete episode CI logs: '+str(run)
+        for r in episode_rows:
+            assert r['nonconstructive_interdependence']==r['looping_interdependence']+r['non_goal_reaching_interdependence']
+            assert r['ci_used_for_optimization'] is False
+        diagnostics=[json.loads(line) for line in (run/'diagnostics/episodes.jsonl').read_text().splitlines()]
+        assert diagnostics and all('constructive_interdependence' in r and 'nonconstructive_interdependence' in r for r in diagnostics)
         rows=checkpoints(run,100000)
         assert rows[0]['environment_steps']==0 and rows[-1]['environment_steps']>0
         for name,path in rows[-1]['actors'].items():
